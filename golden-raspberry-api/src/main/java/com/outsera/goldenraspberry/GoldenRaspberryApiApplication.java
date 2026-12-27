@@ -1,5 +1,6 @@
 package com.outsera.goldenraspberry;
 
+import com.outsera.goldenraspberry.importer.CsvImporter;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -10,7 +11,7 @@ public class GoldenRaspberryApiApplication {
 		SpringApplication.run(GoldenRaspberryApiApplication.class, args);
 
 		try {
-			CSVReader reader = new CSVReader();
+			CsvImporter reader = new CsvImporter();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

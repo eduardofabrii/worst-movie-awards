@@ -1,4 +1,4 @@
-package com.outsera.goldenraspberry;
+package com.outsera.goldenraspberry.importer;
 
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
@@ -10,9 +10,9 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 
-public class CSVReader {
+public class CsvImporter {
 
-    public CSVReader() throws IOException {
+    public CsvImporter() throws IOException {
         CSVFormat format = CSVFormat.Builder.create()
                 .setDelimiter(';')
                 .setHeader("year", "title", "studios", "producers", "winner")
