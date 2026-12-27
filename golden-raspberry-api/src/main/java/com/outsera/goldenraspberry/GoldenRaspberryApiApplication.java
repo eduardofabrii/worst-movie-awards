@@ -8,6 +8,13 @@ public class GoldenRaspberryApiApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(GoldenRaspberryApiApplication.class, args);
+
+		try {
+			CSVReader reader = new CSVReader();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
 	}
 
 }
