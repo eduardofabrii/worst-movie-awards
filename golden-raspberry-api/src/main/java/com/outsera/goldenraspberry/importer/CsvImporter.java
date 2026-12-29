@@ -34,6 +34,7 @@ public class CsvImporter implements CommandLineRunner {
                 .setDelimiter(';')
                 .setHeader("year", "title", "studios", "producers", "winner")
                 .setSkipHeaderRecord(true)
+                .setTrim(true)
                 .get();
 
         ClassPathResource path = new ClassPathResource("Movielist.csv");
@@ -46,7 +47,7 @@ public class CsvImporter implements CommandLineRunner {
                 String title = record.get("title");
                 Set<Studio> studios = findStudios(record.get("studios"));
                 Set<Producer> producer = findProducers(record.get("producers"));
-                boolean winner = record.get("winner").equals("yes");
+                boolean winner = record.get("winner").equalsIgnoreCase("yes");
 
                 Movie movie = new Movie(year, title, studios, producer, winner);
                 movieRepository.save(movie);
@@ -56,16 +57,19 @@ public class CsvImporter implements CommandLineRunner {
 
     private Set<Producer> findProducers(String text) {
         Set<Producer> producers = new HashSet<>();
+
         String[] names = text
                 .replace(", and ", ", ")
                 .replace(" and ", ", ")
-                .split(", ");
+                .split(",");
 
         for (String name : names) {
-            Producer producer = producerRepository.findByName(name);
+            String clearName = name.trim();
+            if (clearName.isBlank()) { continue; }
+            Producer producer = producerRepository.findByNameIgnoreCase(clearName);
 
             if (producer == null) {
-                producer = producerRepository.save(new Producer(name));
+                producer = producerRepository.save(new Producer(clearName));
             }
 
             producers.add(producer);
@@ -76,15 +80,18 @@ public class CsvImporter implements CommandLineRunner {
 
     private Set<Studio> findStudios(String text) {
         Set<Studio> studios = new HashSet<>();
+
         String[] names = text
                 .replace(", and ", ", ")
-                .split(", ");
+                .split(",");
 
         for (String name : names) {
-            Studio studio = studioRepository.findByName(name);
+            String clearName = name.trim();
+            if (clearName.isBlank()) { continue; }
+            Studio studio = studioRepository.findByNameIgnoreCase(clearName);
 
             if (studio == null) {
-                studio = studioRepository.save(new Studio(name));
+                studio = studioRepository.save(new Studio(clearName));
             }
 
             studios.add(studio);

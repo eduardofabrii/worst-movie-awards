@@ -4,5 +4,5 @@ import com.outsera.goldenraspberry.entity.Producer;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ProducerRepository extends JpaRepository<Producer, Long> {
-    Producer findByName(String name);
+    Producer findByNameIgnoreCase(String name);
 }
