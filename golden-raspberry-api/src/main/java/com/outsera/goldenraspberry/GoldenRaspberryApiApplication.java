@@ -9,13 +9,6 @@ public class GoldenRaspberryApiApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(GoldenRaspberryApiApplication.class, args);
-
-		try {
-			CsvImporter reader = new CsvImporter();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-
 	}
 
 }
