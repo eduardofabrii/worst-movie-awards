@@ -1,6 +1,5 @@
 package com.outsera.goldenraspberry;
 
-import com.outsera.goldenraspberry.importer.CsvImporter;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
