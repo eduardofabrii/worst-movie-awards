@@ -13,7 +13,7 @@ public class OpenApiConfig {
         return new OpenAPI()
                 .info(new Info()
                         .title("Golden Raspberry Awards")
-                        .description("Documentação do Golden Raspberry Awards")
+                        .description("API para consultar os indicados e vencedores da categoria Pior Filme e os intervalos entre prêmios dos produtores")
                 );
     }
 }
