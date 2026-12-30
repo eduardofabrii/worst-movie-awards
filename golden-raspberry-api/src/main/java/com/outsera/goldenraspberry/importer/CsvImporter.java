@@ -38,11 +38,15 @@ public class CsvImporter implements CommandLineRunner {
                 .get();
 
         ClassPathResource path = new ClassPathResource("Movielist.csv");
+        long line = 0;
 
         try (
                 Reader reader = new InputStreamReader(path.getInputStream(), StandardCharsets.UTF_8);
-                CSVParser parser = format.parse(reader)) {
+                CSVParser parser = format.parse(reader);
+
+        ) {
             for (CSVRecord record : parser) {
+                line = record.getRecordNumber() + 1;
                 int year = Integer.parseInt(record.get("year"));
                 String title = record.get("title");
                 Set<Studio> studios = findStudios(record.get("studios"));
@@ -52,6 +56,8 @@ public class CsvImporter implements CommandLineRunner {
                 Movie movie = new Movie(year, title, studios, producer, winner);
                 movieRepository.save(movie);
             }
+        } catch (IllegalArgumentException e) {
+            throw new IllegalStateException("Erro ao importar o CSV na linha " + line, e);
         }
     }
 
